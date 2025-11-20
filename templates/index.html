@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOD DJ - Emotion-Based Music Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>MOOD DJ</h1>
+            </div>
+            <p class="tagline">Music that matches your emotions</p>
+            <div class="creators">
+                <p class="made-by">Made by</p>
+                <p class="creator-names">Avani Varma | Vedant Yadav | Sanika Patil</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Detection Section -->
+            <section class="detection-section" id="detectionSection">
+                <div class="detection-card">
+                    <div class="camera-placeholder" id="cameraPlaceholder">
+                        <i class="fas fa-camera fa-5x"></i>
+                        <h2>Ready to find your perfect playlist?</h2>
+                        <p>Click the button below to detect your emotion</p>
+                    </div>
+                    <div class="video-container" id="videoContainer" style="display: none;">
+                        <img id="videoFeed" class="video-feed" alt="Live Camera Feed">
+                        <div class="detection-overlay">
+                            <div class="detection-info">
+                                <div class="detection-spinner"></div>
+                                <p class="detection-text">Detecting your emotion...</p>
+                                <p class="current-emotion" id="currentEmotion"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="detect-btn" id="detectBtn" onclick="startDetection()">
+                    <i class="fas fa-play"></i> Detect My Emotion
+                </button>
+            </section>
+
+            <!-- Emotion Display -->
+            <section class="emotion-display" id="emotionDisplay" style="display: none;">
+                <div class="emotion-card">
+                    <div class="emotion-icon" id="emotionIcon">😊</div>
+                    <h2>Your Current Mood</h2>
+                    <h1 class="emotion-text" id="emotionText">Happy</h1>
+                    <p class="emotion-description" id="emotionDescription">Let's play some upbeat music!</p>
+                </div>
+            </section>
+
+            <!-- Songs Section -->
+            <section class="songs-section" id="songsSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-headphones"></i> Recommended for You</h2>
+                    <button class="refresh-btn" onclick="resetDetection()">
+                        <i class="fas fa-redo"></i> Detect Again
+                    </button>
+                </div>
+                
+                <div class="songs-grid" id="songsGrid">
+                    <!-- Songs will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart"></i> for music lovers</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
